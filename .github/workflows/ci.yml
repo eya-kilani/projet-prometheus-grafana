@@ -21,14 +21,14 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install -r projet-prometheus-grafana/app/requirements.txt
+          pip install -r app/requirements.txt
           pip install pytest pytest-cov httpx pylint
 
       - name: Run Pylint (Code Quality)
         run: |
-          pylint projet-prometheus-grafana/app/main.py --disable=C0114,C0115,C0116
+          pylint app/main.py --disable=C0114,C0115,C0116
 
       - name: Run Pytest with Coverage
-        working-directory: projet-prometheus-grafana/app
+        working-directory: app
         run: |
           pytest -v --cov=main --cov-report=term-missing --junitxml=report.xml
