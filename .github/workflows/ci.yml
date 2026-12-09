@@ -1,0 +1,34 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  code-quality-and-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install -r app/requirements.txt
+          pip install pytest pytest-cov httpx pylint
+
+      - name: Run Pylint (Code Quality)
+        run: |
+          pylint app/main.py --disable=C0114,C0115,C0116
+
+      - name: Run Pytest with Coverage
+        working-directory: app
+        run: |
+          pytest -v --cov=main --cov-report=term-missing --junitxml=report.xml
