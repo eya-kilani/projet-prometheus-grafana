@@ -26,7 +26,7 @@ jobs:
 
       - name: Run Pylint (Code Quality)
         run: |
-          pylint app/main.py --disable=C0114,C0115,C0116
+          pylint app/main.py 
 
       - name: Run Pytest with Coverage
         working-directory: app
