@@ -1,3 +1,5 @@
+"""Application FastAPI de référence supervisée par Prometheus et Grafana."""
+
 import asyncio
 import random
 from fastapi import FastAPI, HTTPException
@@ -15,6 +17,8 @@ Instrumentator().instrument(app).expose(app)
 
 
 class Item(BaseModel):
+    """Modèle représentant un article."""
+
     name: str
     price: float
     in_stock: bool = True
@@ -29,21 +33,25 @@ items_db: dict[int, Item] = {
 
 @app.get("/")
 def read_root():
+    """Retourne le message d'accueil de l'API."""
     return {"message": "Bienvenue sur l'application FastAPI supervisée par Prometheus & Grafana"}
 
 
 @app.get("/health")
 def health_check():
+    """Vérifie l'état de santé de l'application."""
     return {"status": "ok"}
 
 
 @app.get("/items")
 def list_items():
+    """Retourne la liste de tous les articles."""
     return items_db
 
 
 @app.get("/items/{item_id}")
 def get_item(item_id: int):
+    """Retourne un article par son identifiant."""
     if item_id not in items_db:
         raise HTTPException(status_code=404, detail="Article non trouvé")
     return items_db[item_id]
@@ -51,6 +59,7 @@ def get_item(item_id: int):
 
 @app.post("/items/{item_id}", status_code=201)
 def create_item(item_id: int, item: Item):
+    """Ajoute ou met à jour un article."""
     items_db[item_id] = item
     return {"id": item_id, "item": item}
 
